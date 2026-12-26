@@ -779,6 +779,22 @@ section[id]:not(.hero-stage) {
     height: 190vh;
   }
 
+  /* Hidden visually, kept for screen readers and search */
+  .hero-title,
+  .hero-subtitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .hero-intro {
+    top: auto;
+    bottom: 48px;
+  }
+
   .solutions-section,
   .units-section,
   .contact-section {
