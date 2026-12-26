@@ -188,32 +188,17 @@
   revealEls.forEach((el) => observer.observe(el));
 
   // =========================================================
-  // 7 Units Region Filter & Copy Address
+  // Copy Unit Address
   // =========================================================
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const unitCards = document.querySelectorAll('.unit-card');
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const region = btn.dataset.filter;
-      unitCards.forEach((card) => {
-        const match = region === 'all' || card.dataset.region === region;
-        card.classList.toggle('hidden', !match);
-      });
-    });
-  });
-
   document.querySelectorAll('.copy-addr-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const addr = btn.dataset.address;
-      const original = btn.textContent;
+      const original = 'Copy address';
       try {
         await navigator.clipboard.writeText(addr);
-        btn.textContent = 'Address Copied';
-      } catch {
         btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Could not copy';
       }
       setTimeout(() => {
         btn.textContent = original;
@@ -232,7 +217,7 @@
       materialCheckboxes.forEach((cb) => {
         if (cb.value === mat) cb.checked = true;
       });
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('contact').scrollIntoView();
     });
   });
 
@@ -264,7 +249,7 @@
     const contact = document.getElementById('rfqContact').value.trim();
     if (!company || !contact) {
       formFeedback.style.color = '#b91c1c';
-      formFeedback.textContent = 'Please provide your name or company and contact details.';
+      formFeedback.textContent = 'Add your name and a phone or email.';
       return;
     }
 
@@ -272,7 +257,7 @@
     const subject = encodeURIComponent(`Packaging Inquiry from ${company} - Excel Industrial Packagings`);
     const body = encodeURIComponent(summary);
     formFeedback.style.color = '#166534';
-    formFeedback.textContent = 'Opening your email client to send inquiry to rk@excelpackagings.com.';
+    formFeedback.textContent = 'Opening your email app.';
     window.location.href = `mailto:rk@excelpackagings.com?subject=${subject}&body=${body}`;
   });
 
@@ -281,10 +266,10 @@
     try {
       await navigator.clipboard.writeText(summary);
       formFeedback.style.color = '#166534';
-      formFeedback.textContent = 'Inquiry summary copied. You can send it via email to rk@excelpackagings.com or call +91 94449 03537.';
+      formFeedback.textContent = 'Copied. Paste it to rk@excelpackagings.com.';
     } catch {
-      formFeedback.style.color = '#166534';
-      formFeedback.textContent = 'Ready to send to rk@excelpackagings.com or +91 94449 03537.';
+      formFeedback.style.color = '#b91c1c';
+      formFeedback.textContent = 'Could not copy. Call +91 94449 03537 instead.';
     }
   });
 })();
